@@ -5,6 +5,28 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.2] - 2026-11-14
+
+### Fixed
+
+- **Chinese questions could never trigger think-recall at all.** `searchRare()` only admitted
+  name-shaped identifiers (`kind === 'id'`, length >= 4) into `triggers`, so a pure Chinese
+  query ("记忆插件的命中率怎么样") returned `no-identifier` and nothing was ever injected.
+  Measured hit rate stayed at 20-33% for exactly this reason.
+  Now Chinese 3-grams (`kind === 'zh'`) are also admitted, but they only vote when **two or more
+  distinct 3-grams hit the same section** (a single 3-gram hit was measured 2026-10-25 to match
+  unrelated sections; two agreeing ones are much rarer). Verified on this corpus:
+  `坦克模型的解包工具` -> `day-20261113.md:566` ("要做坦克游戏呢，然后坦克模型和需要去解包wotb"),
+  `屏幕取字工具怎么用` -> `day-20261113.md:440` ("u 盘浏览器 + 屏幕取字工具都完工了").
+  Caveat: when the notes genuinely contain no answer ("记忆插件的命中率"), the Chinese route
+  still returns other sections that share 3-grams (e.g. 显存命中率) — that is noise from a
+  missing fact, not a scoring bug.
+
+### Changed
+
+- Injected previews now show the **matching line** instead of the section header, because Chinese
+  sections can be long and the header alone points at the wrong place.
+
 ## [0.8.0] - 2026-10-28
 
 ### Changed
