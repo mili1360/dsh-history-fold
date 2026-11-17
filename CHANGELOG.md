@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.3] - 2026-11-15
+
+### Added
+
+- **记忆按会话隔离**（三文鱼要求）：其他窗口的记忆不能混进本窗口，
+  但主窗口（7a8a2b18）允许混全部。
+  - `recall.js`：`crossSession` 判断加 `isMainWindow`；非主窗口的 own notes 无命中时
+    **不再回退共享根**（回退=跨窗口借记忆，正是要禁止的）。
+  - `recall.js`：语义向量库（`AI_Workspace/notes` 旧公共库）只有主窗口可用，其他会话跳过。
+  - `think.js`：其他会话 `notesDir` 只指向自己的 `notes/<sessionId>/`，主窗口全量。
+  - `think.js`：`agent/pre-step` 探测 sessionId 存 `globalThis.__currentSessionId`。
+  - 活体配置 `recall.crossSession` 由 `true` 改为 `false`。
+  - 测试：`recall-tests` 的隔离项 `crossSession: off reads only this window` 通过。
+
 ## [0.8.2] - 2026-11-14
 
 ### Fixed
