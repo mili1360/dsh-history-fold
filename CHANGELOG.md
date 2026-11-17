@@ -5,6 +5,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.4] - 2026-11-17
+
+### Added
+
+- **语义记忆检索**（三文鱼："现在这种程度根本没法用"）：普通聊天没有稀有词，
+  recall 大量 `fallback-gate:no-identifier` skip。新增 `searchLocalSemantic()`：
+  用户消息 embedding（沙丁鱼 bge 768 维）+ 本地 notes 向量库余弦检索，
+  稀有词没命中时先走语义层，命中即注入（不再直接 skip/fallback）。
+  - 向量库：`E:\AI_Workspace\notes-local-vectors.db`（由 `notes_vectors.py` 构建，
+    notes 按 `##` 分节 embedding）
+  - 阈值/条数：`recall.semanticLocalThreshold`（默认 0.45）、`recall.semanticLocalHits`（默认 3）
+  - 向量内存缓存（首次全量加载后每轮扫内存）
+  - 沙丁鱼离线 / DB 缺失时静默退回原逻辑
+- 记忆触发词扩充：`记忆/记得/忘了/想起/记住/想一想`；possessive 正则加「你」
+- `recall.maxNoteHits` 2 → 4（一次注入更多记忆）
+
 ## [0.8.3] - 2026-11-15
 
 ### Added
